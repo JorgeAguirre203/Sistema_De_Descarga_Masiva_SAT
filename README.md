@@ -9,7 +9,8 @@ permite agregar sus datos FIEL desde la aplicación así como una configuración
 -Importante: El programa requiere SW.DESCARGAMASIVA esta pensado y diseñado para funcionar como servicio de Windows por lo que
 en caso de querer usarlo se le debera dar de alta en el sistema manualmente.
 
-<img width="1904" height="941" alt="image" src="https://github.com/user-attachments/assets/746cc3b7-04ca-4972-b081-d6f9d85cc183" />
+<img width="1280" height="720" alt="recorrido_modos_claro_oscuro-ezgif com-gif-maker" src="https://github.com/user-attachments/assets/419e4c81-693a-4543-98d2-25c7b1d51822" />
+
 
 ## Requisitos
 -Windows con .NET Framework 4.8, y IIS o IIS Express (IIS Express si se abre desde Visual Studio). Es la base del equipo.
