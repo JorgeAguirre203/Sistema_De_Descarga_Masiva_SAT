@@ -81,6 +81,12 @@ namespace sw.descargamasiva.InsertarBD
 
             }
 
+            if (resultado.EstadoSolicitud == "6")
+            {
+                Console.WriteLine("La solicitud ya vencio y no fue revisada, de ser necesario solicitela de nuevo");
+                Console.WriteLine("verifica de nuevo utilizando este id " + idSolicitud);
+            }
+
             if (resultado.IdsPaquetes.Count == 0)      //aqui se lee de la variable resultado el conteo de paquetes mediante ids.paquetes.count el cual de ser 0 
                                                        //quiere decir que la consulta no contenia CFDIS es decir no habia paquetes
             {

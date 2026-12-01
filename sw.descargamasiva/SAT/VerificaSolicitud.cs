@@ -97,7 +97,7 @@ namespace sw.descargamasiva
 
             if (EstadoSolicitud != "3")
             {
-                throw new Exception(
+               Console.WriteLine(
                     "La solicitud finalizó sin estar lista para descargar. " +
                     "Estado: " + EstadoSolicitud +
                     "; código: " + CodigoEstadoSolicitud);

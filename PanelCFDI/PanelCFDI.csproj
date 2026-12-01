@@ -155,10 +155,12 @@
     <Content Include="Content\Site.css" />
     <Content Include="index.html" />
     <Content Include="Images\logo.png" />
+    <Content Include="Javascript\ayuda.js" />
     <Content Include="Javascript\barra-lateral.js" />
     <Content Include="Javascript\cfdi.js" />
     <Content Include="Javascript\fechas-rfc.js" />
     <Content Include="Javascript\fiel.js" />
+    <Content Include="Javascript\filtros_solicitudes.js" />
     <Content Include="Javascript\formato.js" />
     <Content Include="Javascript\main.js" />
     <Content Include="Javascript\navegacion.js" />

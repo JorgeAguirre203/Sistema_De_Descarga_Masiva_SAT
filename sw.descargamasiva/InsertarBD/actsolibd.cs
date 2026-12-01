@@ -89,7 +89,7 @@ VerificaSolicitud resultado)
                 conn.Open();
 
                 cmd.ExecuteNonQuery();
-            }
+            }     
         }
     }
 }
