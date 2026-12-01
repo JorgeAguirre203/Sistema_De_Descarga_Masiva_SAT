@@ -47,42 +47,119 @@
     --texto: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
     --titulo: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-/* =========================================================
-   MODO OSCURO
-   ========================================================= */
-
 html[data-tema="oscuro"] {
     color-scheme: dark;
-    --fondo: #0b1720;
-    --superficie: #112230;
-    --superficie-2: #152a3a;
-    --hover: #183246;
-    --tinta: #e6f1f7;
-    --suave: #9bb4c3;
-    --muted: #6f8b9b;
+    /* Superficies: negro puro y grises neutros */
+    --fondo: #000000;
+    --superficie: #0a0a0a;
+    --superficie-2: #111111;
+    --hover: #1a1a1a;
+    /* Texto */
+    --tinta: #ededed;
+    --suave: #a1a1a1;
+    --muted: #707070;
+    /* Verde (acento) */
     --acento: #1fb577;
     --acento-hover: #29c586;
-    --acento-claro: rgba(34, 181, 115, 0.16);
-    --acento-texto: #5fdba4;
+    --acento-claro: rgba(34, 181, 115, 0.12);
+    --acento-texto: #4ade9d;
     --acento-vivo: #2fd38a;
-    --sobre-acento: #04221a;
-    --azul: #4db5ea;
-    --azul-claro: rgba(63, 169, 224, 0.16);
-    --azul-medio: rgba(63, 169, 224, 0.28);
-    --azul-texto: #8fd0f2;
-    --linea: #1e3547;
-    --linea-fuerte: #2b475c;
-    --rojo: #ff7a9c;
-    --rojo-claro: rgba(194, 57, 92, 0.2);
-    --rojo-medio: rgba(194, 57, 92, 0.32);
-    --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --sombra: 0 14px 34px -18px rgba(0, 0, 0, 0.7);
-    --sombra-lateral: 18px 0 40px -22px rgba(0, 0, 0, 0.8);
-    --yellow: #ffd27a;
-    --yellow-medio: rgba(245, 194, 107, 0.32);
-    --yellow-alto: rgba(245, 194, 107, 0.48);
+    --sobre-acento: #000000;
+    /* Azul (apoyo) */
+    --azul: #52a8ff;
+    --azul-claro: rgba(82, 168, 255, 0.12);
+    --azul-medio: rgba(82, 168, 255, 0.22);
+    --azul-texto: #52a8ff;
+    /* Líneas: finas y grises, como Vercel */
+    --linea: #1f1f1f;
+    --linea-fuerte: #2e2e2e;
+    /* Error */
+    --rojo: #ff6b8a;
+    --rojo-claro: rgba(255, 107, 138, 0.12);
+    --rojo-medio: rgba(255, 107, 138, 0.22);
+    /* Ámbar */
+    --yellow: #ffb224;
+    --yellow-medio: rgba(255, 178, 36, 0.14);
+    --yellow-alto: rgba(255, 178, 36, 0.26);
+    /* Sin sombras pesadas: en negro puro no se notan, se usan bordes */
+    --sombra-sm: none;
+    --sombra: none;
+    --sombra-lateral: none;
+    /* Esquinas un poco más cerradas */
+    --radio-sm: 6px;
+    --radio: 8px;
+    --radio-lg: 10px;
 }
 
+
+    /* Item activo del menú: gris neutro en vez de verde */
+    html[data-tema="oscuro"] .nav-item.activo {
+        color: var(--tinta);
+        background: var(--hover);
+    }
+
+        html[data-tema="oscuro"] .nav-item.activo .nav-badge,
+        html[data-tema="oscuro"] .nota strong {
+            background: var(--superficie-2);
+            color: var(--tinta);
+        }
+
+    /* Barra lateral y tarjetas: borde sutil, sin sombra */
+    html[data-tema="oscuro"] .lateral {
+        background: #000;
+        border-right: 1px solid var(--linea);
+    }
+
+    html[data-tema="oscuro"] .kpi:hover,
+    html[data-tema="oscuro"] .fiel-archivo:hover {
+        border-color: var(--linea-fuerte);
+        box-shadow: none;
+    }
+
+    /* Cabecera de tabla neutra (sin azul) */
+    html[data-tema="oscuro"] th {
+        background: var(--superficie-2);
+        color: var(--suave);
+    }
+
+    /* Campos más oscuros, borde que se aclara al enfocar */
+    html[data-tema="oscuro"] .campo,
+    html[data-tema="oscuro"] .filtros input,
+    html[data-tema="oscuro"] .filtros select {
+        background: #000;
+        border-color: var(--linea-fuerte);
+    }
+
+        html[data-tema="oscuro"] .campo:focus,
+        html[data-tema="oscuro"] .filtros input:focus,
+        html[data-tema="oscuro"] .filtros select:focus {
+            border-color: var(--tinta);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+        }
+
+    /* Botón principal blanco, como el "Visit" / "Enable 2FA" de Vercel */
+    /* Botón principal verde */
+    html[data-tema="oscuro"] .btn-principal {
+        color: var(--sobre-acento);
+        background: var(--acento);
+        border-color: var(--acento);
+        box-shadow: none;
+    }
+
+        html[data-tema="oscuro"] .btn-principal:hover {
+            background: var(--acento-hover);
+            border-color: var(--acento-hover);
+        }
+
+    /* Fondo del escenario "Cómo funciona" sin degradados de color */
+    html[data-tema="oscuro"] .cf-escenario {
+        background: var(--superficie-2);
+    }
+
+/* Scrollbar oscuro */
+html[data-tema="oscuro"] {
+    scrollbar-color: #333 #000;
+}
     /* Estos dos tenían #ffffff fijo en el CSS claro */
     html[data-tema="oscuro"] .nav-item.activo .nav-badge,
     html[data-tema="oscuro"] .nota strong {
@@ -2435,4 +2512,519 @@ tbody tr {
 .fiel-estado[data-ok="false"] {
     color: #c0392b;
     font-weight: 600;
+}
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.12); /* verde suave, similar al de la chincheta */
+    color: #22c55e;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+    .icon-btn:hover {
+        background: rgba(34, 197, 94, 0.25);
+    }
+
+    .icon-btn:active {
+        transform: scale(0.95);
+    }
+
+
+
+/* =========================================================
+   AYUDA · botón + recorrido guiado
+   Usa las variables de StyleIndex.css, así que el modo
+   oscuro funciona solo. Enlázalo DESPUÉS de StyleIndex.css.
+   ========================================================= */
+
+/* ---------- Botón de ayuda (arriba a la derecha) ---------- */
+
+.btn-ayuda {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px 0 12px;
+    color: var(--suave);
+    background: var(--superficie);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--sombra-sm);
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+
+    .btn-ayuda svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+    }
+
+    .btn-ayuda:hover {
+        color: var(--acento-texto);
+        background: var(--acento-claro);
+        border-color: var(--acento);
+    }
+
+    /* Puntito que llama la atención hasta que se abre por primera vez */
+    .btn-ayuda.nuevo::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--acento-vivo);
+        animation: ayudaPulso 2.4s infinite;
+    }
+
+@keyframes ayudaPulso {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 181, 115, .55);
+    }
+
+    70%, 100% {
+        box-shadow: 0 0 0 9px rgba(34, 181, 115, 0);
+    }
+}
+
+
+/* ---------- Capa del recorrido ---------- */
+
+.ayuda-capa {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+}
+
+    .ayuda-capa[hidden] {
+        display: none;
+    }
+
+/* Atrapa los clics para que no se toque la app durante el recorrido */
+.ayuda-bloqueo {
+    position: absolute;
+    inset: 0;
+}
+
+/* El "foco": un hueco con borde; la sombra gigante oscurece todo lo demás */
+.ayuda-foco {
+    position: absolute;
+    border-radius: var(--radio);
+    outline: 2px solid var(--acento-vivo);
+    box-shadow: 0 0 0 9999px rgba(4, 14, 20, .68);
+    pointer-events: none;
+}
+
+    .ayuda-foco.sin-objetivo {
+        outline-color: transparent;
+    }
+
+/* ---------- Tarjeta ---------- */
+
+.ayuda-tarjeta {
+    position: absolute;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    padding: 16px 18px 16px;
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-lg);
+    box-shadow: 0 24px 60px -16px rgba(0, 0, 0, .55);
+    animation: ayudaEntra .25s ease both;
+}
+
+.ayuda-capa.animar .ayuda-foco {
+    transition: top .3s ease, left .3s ease, width .3s ease, height .3s ease;
+}
+
+.ayuda-capa.animar .ayuda-tarjeta {
+    transition: top .3s ease, left .3s ease;
+}
+
+@keyframes ayudaEntra {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.ayuda-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.ayuda-seccion {
+    padding: 3px 10px;
+    color: var(--azul-texto);
+    background: var(--azul-claro);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ayuda-cerrar {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-right: -6px;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease;
+}
+
+    .ayuda-cerrar svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .ayuda-cerrar:hover {
+        color: var(--tinta);
+        background: var(--hover);
+    }
+
+.ayuda-tarjeta h3 {
+    margin: 0 0 6px;
+    font-family: var(--titulo);
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.ayuda-tarjeta p {
+    margin: 0;
+    color: var(--suave);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+    .ayuda-tarjeta p b {
+        color: var(--tinta);
+        font-weight: 600;
+    }
+
+.ayuda-progreso {
+    height: 3px;
+    margin: 16px 0 12px;
+    background: var(--linea);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+    .ayuda-progreso i {
+        display: block;
+        height: 100%;
+        background: var(--acento-vivo);
+        border-radius: inherit;
+        transition: width .3s ease;
+    }
+
+.ayuda-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ayuda-cuenta {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ayuda-botones {
+    display: flex;
+    gap: 8px;
+}
+
+    .ayuda-botones .btn {
+        height: 36px;
+        padding: 0 16px;
+    }
+
+        .ayuda-botones .btn[hidden] {
+            display: none;
+        }
+
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 900px) {
+
+    .btn-ayuda {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
+        z-index: 90;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        justify-content: center;
+        box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45);
+    }
+
+        .btn-ayuda span {
+            display: none;
+        }
+
+        .btn-ayuda svg {
+            width: 22px;
+            height: 22px;
+        }
+}
+
+@media (max-width: 640px) {
+
+    /* La tarjeta se vuelve una hoja pegada abajo */
+    .ayuda-tarjeta.ayuda-hoja {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ayuda-tarjeta,
+    .btn-ayuda.nuevo::after {
+        animation: none;
+    }
+
+    .ayuda-capa.animar .ayuda-foco,
+    .ayuda-capa.animar .ayuda-tarjeta,
+    .ayuda-progreso i {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================================
+   INTERVALOS (#panel-intervalos)
+   ========================================================= */
+
+#panel-intervalos .tabla {
+    border-radius: var(--radio-lg);
+    border: 1px solid var(--linea);
+    box-shadow: var(--sombra-sm);
+}
+
+#panel-intervalos table {
+    min-width: 680px;
+}
+
+#panel-intervalos thead th {
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--linea);
+    border-right: 1px solid var(--linea);
+}
+
+    #panel-intervalos thead th:last-child {
+        border-right: 0;
+    }
+
+#panel-intervalos tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    border-bottom: 0;
+    border-right: 1px solid var(--linea);
+}
+
+    #panel-intervalos tbody td:last-child {
+        border-right: 0;
+    }
+
+    /* Agrupa el input y el botón de cada columna con buen respiro */
+    #panel-intervalos tbody td > div,
+    #panel-intervalos tbody td {
+        gap: 8px;
+    }
+
+#panel-intervalos input[type="number"],
+#panel-intervalos input {
+    width: 92px;
+    max-width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    color: var(--tinta);
+    background: var(--superficie-2);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+    #panel-intervalos input::placeholder {
+        color: var(--muted);
+        font-family: var(--texto);
+        font-size: 12.5px;
+    }
+
+    #panel-intervalos input:hover {
+        border-color: var(--muted);
+    }
+
+    #panel-intervalos input:focus {
+        border-color: var(--acento);
+        box-shadow: 0 0 0 3px var(--acento-claro);
+    }
+
+#panel-intervalos .btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+html[data-tema="oscuro"] #panel-intervalos input {
+    background: #000000;
+    border-color: var(--linea-fuerte);
+}
+
+    html[data-tema="oscuro"] #panel-intervalos input:focus {
+        border-color: var(--acento);
+        box-shadow: 0 0 0 3px rgba(31, 181, 119, 0.18);
+    }
+
+@media (max-width: 640px) {
+    #panel-intervalos tbody td {
+        padding: 12px;
+    }
+
+    #panel-intervalos input {
+        width: 78px;
+    }
+}
+
+
+/* =========================================================
+   LEYENDA INFERIOR DEL SOFTWARE
+   ========================================================= */
+
+.pie-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea);
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+    .pie-app .mono {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--suave);
+    }
+
+    .pie-app .sep {
+        opacity: 0.6;
+    }
+
+
+/* =========================================================
+   FILTROS DE FECHA EN SOLICITUDES
+   ========================================================= */
+
+.filtro-fecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 12px;
+    background: var(--superficie);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    color: var(--suave);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+    .filtro-fecha input[type="date"] {
+        height: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--tinta);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        box-shadow: none;
+    }
+
+        .filtro-fecha input[type="date"]:focus {
+            box-shadow: none;
+        }
+
+    .filtro-fecha:focus-within {
+        border-color: var(--acento);
+        box-shadow: 0 0 0 3px var(--acento-claro);
+    }
+
+html[data-tema="oscuro"] .filtro-fecha {
+    background: #000000;
+    border-color: var(--linea-fuerte);
+}
+
+    html[data-tema="oscuro"] .filtro-fecha:focus-within {
+        border-color: var(--acento);
+        box-shadow: 0 0 0 3px rgba(31, 181, 119, 0.18);
+    }
+
+@media (max-width: 640px) {
+    .filtro-fecha {
+        flex: 1 1 calc(50% - 5px);
+        justify-content: space-between;
+    }
+
+    #sol-limpiar {
+        width: 100%;
+    }
+}
+
+.sol li[hidden] {
+    display: none !important;
 }

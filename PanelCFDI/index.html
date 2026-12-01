@@ -103,7 +103,6 @@
 
     <main class="contenido">
 
-        <!-- RESUMEN -->
 
         <section class="vista" id="vista-resumen">
 
@@ -300,6 +299,16 @@
                 </div>
             </section>
 
+
+
+            <footer class="pie-app" aria-label="Información del software">
+                <span>Cfdi Admin · Descarga Masiva SAT</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span class="mono">v1.0</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>© 2026</span>
+            </footer>
+
         </section>
 
         <!-- COMPROBANTES -->
@@ -340,7 +349,7 @@
                     <option value="Nómina">Nómina</option>
                     <option value="Traslado">Traslado</option>
                 </select>
-
+                <!-- Se añadio el nuevo filtro a la seccion de comprobantes -->
                 <select id="origen" aria-label="Filtrar por recibidos o emitidos">
                     <option value="">Recibidos y emitidos</option>
                     <option value="Recibido">Recibidos</option>
@@ -366,7 +375,7 @@
                             <th>Archivos XML</th>
                             <th>Archivos PDF</th>
                         </tr>
-                    </thead>        
+                    </thead>
 
                     <tbody id="filas"></tbody>
 
@@ -389,6 +398,33 @@
                     <h2>Solicitudes al SAT</h2>
                     <p class="subtitulo">Estado de las solicitudes realizadas al servicio de descarga</p>
                 </div>
+
+                <span class="contador" id="contador-sol"></span>
+            </div>
+
+            <!-- FILTROS POR FECHA -->
+            <div class="filtros" id="filtros-sol" aria-label="Filtrar solicitudes por fecha">
+                <label class="filtro-fecha">
+                    <span>Desde</span>
+                    <input type="date" id="sol-desde" aria-label="Fecha desde">
+                </label>
+
+                <label class="filtro-fecha">
+                    <span>Hasta</span>
+                    <input type="date" id="sol-hasta" aria-label="Fecha hasta">
+                </label>
+
+                <select id="sol-estado" aria-label="Filtrar por estado">
+                    <option value="">Todos los estados</option>
+                    <option value="con-cfdi">Con CFDI</option>
+                    <option value="ok">Sin CFDI / Terminada</option>
+                    <option value="pend">En proceso</option>
+                    <option value="err">Con error</option>
+                </select>
+
+                <button type="button" class="btn btn-secundario" id="sol-limpiar">
+                    Limpiar
+                </button>
             </div>
 
             <ul id="solicitudes"></ul>
@@ -523,7 +559,7 @@
                                             <span class="fiel-archivo-titulo">
                                                 Certificado digital
                                                 <small>.CER</small>
-                                                
+
                                             </span>
 
                                             <span class="fiel-archivo-descripcion">
@@ -633,7 +669,7 @@
                     </table>
                 </div>
 
-                
+
             </div>
 
         </section>

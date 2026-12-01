@@ -5,6 +5,8 @@ import './nomina.js';
 import './Tablas.js';
 import { cargar } from './fechas-rfc.js';
 import './fiel.js';
+import './ayuda.js';
+import './filtros_solicitudes.js';
 import { pintar, cargarDatos } from './cfdi.js';
 
 

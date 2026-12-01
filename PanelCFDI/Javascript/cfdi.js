@@ -94,6 +94,10 @@ export function pintar() {
 
     // INFORMACIÓN GENERAL
 
+
+    //DE AQUI SE SACAN LOS RFC SE CONSIDERARA EL CAMBIAR LA FORMA EN QUE SE EXTRAEN PARA MOSTRAR DE MEJOR FORMA LOS CFDI en base a los rfc del filtro
+
+
     const receptores = [...new Set(cfdis.map(c => c.receptor).filter(Boolean))].sort();
 
     if ($('rfc')) {
