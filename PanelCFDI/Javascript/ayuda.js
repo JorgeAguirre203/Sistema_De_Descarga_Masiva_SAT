@@ -105,11 +105,11 @@ const PASOS = [
     },
     {
         seccion: 'Exportar PDF',
-        titulo: 'Convierte un XML a PDF',
+        titulo: 'Descarga XML o PDF',
         vista: 'nomina',
         target: '#npZona',
         pos: 'bottom',
-        texto: 'Arrastra aquí uno o varios XML (CFDI o recibos de nómina) y se descarga su PDF. Si marcas <b>Ocultar CURP, NSS y cuenta bancaria</b>, solo se muestran los últimos 4 dígitos. Todo se procesa en tu navegador.'
+        texto: 'En esta misma seccion puedes descargar tus archivos XML y PDF desde los botones que aqui se encuentran.'
     },
     {
         seccion: 'Navegación',

@@ -15,6 +15,9 @@ public class CfdiFila
     public string Tipo;
     public string Origen;
     public decimal Total;
+    public string Vigencia;      // Vigente / Cancelado / No Encontrado (vacío = sin consultar)
+    public string Cancelacion;   // En proceso, Plazo vencido...
+    public string Consultado;    // fecha de la última consulta al SAT
 }
 
 // Lecturas del panel: comprobantes (DatosXML) y solicitudes al SAT (SolicitudesSAT).
@@ -32,7 +35,10 @@ public static class CfdiRepo
             WHEN EXISTS (SELECT 1 FROM ControlRFCSAT c WHERE c.RFC = x.receptor) THEN 'Recibido'
             WHEN EXISTS (SELECT 1 FROM ControlRFCSAT c WHERE c.RFC = x.rfc)      THEN 'Emitido'
             ELSE ''
-        END AS origen
+        END AS origen,
+        e.estado AS vigencia,
+        e.estatus_cancelacion AS cancelacion,
+        e.fecha_ultima_consulta AS consultado
     FROM (
         SELECT
             d.id_factura AS uuid,
@@ -45,6 +51,7 @@ public static class CfdiRepo
             d.Archivoxml.value('(/*:Comprobante/@Total)[1]', 'decimal(18,2)')           AS total
         FROM DatosXML d
     ) x
+    LEFT JOIN dbo.EstadoCfdiSAT e ON e.id_factura = x.uuid
     ORDER BY x.fecha_guardado DESC;";
 
         var lista = new List<CfdiFila>();
@@ -68,7 +75,12 @@ public static class CfdiRepo
                         Receptor = r["receptor"] as string ?? "",
                         Tipo = NombreTipo(r["tipo"] as string),
                         Origen = r["origen"] as string ?? "",
-                        Total = r["total"] == DBNull.Value ? 0m : (decimal)r["total"]
+                        Total = r["total"] == DBNull.Value ? 0m : (decimal)r["total"],
+                        Vigencia = r["vigencia"] as string ?? "",
+                        Cancelacion = r["cancelacion"] as string ?? "",
+                        Consultado = r["consultado"] == DBNull.Value
+                            ? ""
+                            : Convert.ToDateTime(r["consultado"]).ToString("dd/MM/yyyy HH:mm")
                     });
                 }
             }
@@ -192,7 +204,7 @@ public static class CfdiRepo
                     : Convert.ToDateTime(r["ultima"]).ToString("dd/MM/yyyy HH:mm");
 
                 string estado = "Sin información del proceso";
-          
+
                 if (r["ultimaSolicitud"] != DBNull.Value)
                 {
                     DateTime us = Convert.ToDateTime(r["ultimaSolicitud"]);

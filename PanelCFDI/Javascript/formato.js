@@ -53,3 +53,11 @@ export const claseEstado = e =>
         : /error|rechazada|vencida/i.test(e)
             ? 'err'
             : 'pend';
+
+// CLASE DE LA VIGENCIA DEL CFDI
+
+export const claseVigencia = v =>
+({
+    Vigente: 'ok',
+    Cancelado: 'err'
+}[v] || 'pend');

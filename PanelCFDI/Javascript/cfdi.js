@@ -1,6 +1,5 @@
-﻿
-import { $, obtener } from './utils.js';
-import { esc, dinero, fechaMx, claseTipo, claseEstado } from './formato.js';
+﻿import { $, obtener } from './utils.js';
+import { esc, dinero, fechaMx, claseTipo, claseEstado, claseVigencia } from './formato.js';
 import { descargarPdfDesdeXml } from './nomina.js';
 
 // DATOS DEL PANEL
@@ -147,6 +146,17 @@ export function pintar() {
 
                 <td class="num">
                     ${dinero(c.total)}
+                </td>
+
+                <td>
+                    <span class="tag ${claseVigencia(c.vigencia)}"
+                          title="${c.consultado ? 'Consultado al SAT el ' + esc(c.consultado) : 'Aún no se consulta en el SAT'}">
+                        ${esc(c.vigencia || 'Sin consultar')}
+                    </span>
+                    ${c.cancelacion
+                ? `<small style="display:block">${esc(c.cancelacion)}</small>`
+                : ''
+            }
                 </td>
 
                 <td class="acc">

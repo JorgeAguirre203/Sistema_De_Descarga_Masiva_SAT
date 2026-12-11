@@ -33,6 +33,9 @@ public class CfdiController : Controller
                 tipo = c.Tipo,
                 origen = c.Origen,
                 total = c.Total,
+                vigencia = c.Vigencia,
+                cancelacion = c.Cancelacion,
+                consultado = c.Consultado,
                 xml = Url.Content("~/Cfdi/Xml?uuid=" + HttpUtility.UrlEncode(c.Uuid)),
                 pdf = ""
             });

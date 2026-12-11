@@ -47,6 +47,7 @@
     --texto: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
     --titulo: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
+
 html[data-tema="oscuro"] {
     color-scheme: dark;
     /* Superficies: negro puro y grises neutros */
@@ -2482,10 +2483,10 @@ tbody tr {
     }
 
 
-    .fiel-archivo input[type="file"] {
-        font-size: 13px;
-        color: var(--tinta);
-    }
+.fiel-archivo input[type="file"] {
+    font-size: 13px;
+    color: var(--tinta);
+}
 
 .fiel-fila {
     display: grid;
@@ -2513,6 +2514,7 @@ tbody tr {
     color: #c0392b;
     font-weight: 600;
 }
+
 .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -3027,4 +3029,52 @@ html[data-tema="oscuro"] .filtro-fecha {
 
 .sol li[hidden] {
     display: none !important;
+}
+
+/* =========================================================
+   COMPROBANTES: todas las columnas visibles sin desplazar
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+    /* Esta vista usa más ancho de la pantalla */
+    .contenido:has(#vista-comprobantes:not([hidden])) {
+        max-width: 1600px;
+    }
+
+    #vista-comprobantes table {
+        min-width: 0;
+    }
+
+    #vista-comprobantes th,
+    #vista-comprobantes td {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+        /* El UUID puede partirse en dos renglones */
+        #vista-comprobantes td.uuid:nth-child(4) {
+            white-space: normal;
+            min-width: 130px;
+        }
+
+    #vista-comprobantes .emisor-celda {
+        gap: 8px;
+    }
+}
+
+/* En ventanas medianas se oculta el círculo con la inicial */
+@media (min-width: 901px) and (max-width: 1300px) {
+
+    #vista-comprobantes .avatar {
+        display: none;
+    }
+
+    #vista-comprobantes td {
+        font-size: 13px;
+    }
+
+    #vista-comprobantes .acc a {
+        padding: 0 8px;
+    }
 }

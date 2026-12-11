@@ -17,17 +17,17 @@
     <link rel="stylesheet" href="Designs/StyleIndex.css">
 
     <script>
-                            try {
-                                if (localStorage.getItem('panelcfdi.lateral.fijada') !== '0') document.documentElement.classList.add('fijada');
-                            } catch (e) {
-                                document.documentElement.classList.add('fijada');
-                            }
+                                    try {
+                                        if (localStorage.getItem('panelcfdi.lateral.fijada') !== '0') document.documentElement.classList.add('fijada');
+                                    } catch (e) {
+                                        document.documentElement.classList.add('fijada');
+                                    }
 
-                            try {
-                                var t = localStorage.getItem('panelcfdi.tema');
-                                if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
-                                document.documentElement.dataset.tema = t;
-                            } catch (e) { }
+                                    try {
+                                        var t = localStorage.getItem('panelcfdi.tema');
+                                        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+                                        document.documentElement.dataset.tema = t;
+                                    } catch (e) { }
     </script>
 </head>
 
@@ -43,7 +43,7 @@
             <span class="logo"><img src="Images/logo.png" alt="Logo"></span>
             <span class="marca-texto">
                 Cfdi Manager
-              
+
             </span>
 
             <button type="button" class="btn-fijar" id="btnFijar" aria-pressed="true" aria-label="Soltar barra lateral" title="Soltar barra lateral">
@@ -74,10 +74,10 @@
                 <span class="nav-texto">Configuración</span>
             </button>
 
-           
 
 
-           
+
+
 
 
         </nav>
@@ -364,8 +364,8 @@
                             <th>UUID</th>
                             <th>Tipo</th>
                             <th class="num">Total</th>
-                            <th>Archivos </th>
-                            <th>Archivos PDF</th>
+                            <th>Vigencia</th>
+                            <th>Archivos</th>
                         </tr>
                     </thead>
 
