@@ -66,7 +66,7 @@ const PASOS = [
     {
         seccion: 'Resumen',
         titulo: 'Así va la descarga',
-        vista: 'resumen',
+        vista: 'resumen',                                                                            
         target: '.resumen',
         pos: 'bottom',
         texto: 'Un vistazo rápido: cuántos CFDI se han descargado, cuántas solicitudes siguen en proceso en el SAT y cuándo fue la última descarga. Se actualiza solo cada 30 segundos, y cada tarjeta te lleva a su sección.'
